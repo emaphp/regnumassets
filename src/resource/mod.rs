@@ -7,7 +7,9 @@ pub enum ResourceType {
     MeshesAnimationsMaterials,
     Textures,
     MusicSound,
-    Text,
+    EffectFonts,
+    MapObjectTerrainRegionWorldMap,
+    TextBinaryImage,
     Characters,
 }
 
@@ -25,7 +27,9 @@ pub fn get_resource_filename(res_type: ResourceType, res_format: ResourceFormat)
             ResourceType::MeshesAnimationsMaterials => "data0",
             ResourceType::Textures => "data1",
             ResourceType::MusicSound => "data2",
-            ResourceType::Text => "data5",
+            ResourceType::EffectFonts => "data3",
+            ResourceType::MapObjectTerrainRegionWorldMap => "data4",
+            ResourceType::TextBinaryImage => "data5",
             ResourceType::Characters => "characters",
         },
         match res_format {
@@ -60,7 +64,7 @@ mod tests {
         );
 
         assert_eq!(
-            get_resource_filename(ResourceType::Text, ResourceFormat::IndexFile),
+            get_resource_filename(ResourceType::TextBinaryImage, ResourceFormat::IndexFile),
             "data5.idx"
         );
 
@@ -91,7 +95,7 @@ mod tests {
         );
 
         assert_eq!(
-            get_resource_filename(ResourceType::Text, ResourceFormat::AssetDatabase),
+            get_resource_filename(ResourceType::TextBinaryImage, ResourceFormat::AssetDatabase),
             "data5.sdb"
         );
 

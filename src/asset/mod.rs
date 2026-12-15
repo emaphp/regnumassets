@@ -3,14 +3,19 @@ pub mod content;
 pub mod data;
 pub mod font;
 pub mod image;
+pub mod material;
+pub mod mesh;
 pub mod sound;
 pub mod text;
 pub mod texture;
+pub mod reader;
+pub mod raw;
 
 pub use content::AssetContent;
 pub use font::Font;
 pub use text::content::{TextContent, TextNode};
 pub use text::WINDOWS_SEPARATOR;
+pub use reader::AssetReader;
 
 use crate::errors::AssetErrors;
 
@@ -18,6 +23,15 @@ use crate::errors::AssetErrors;
 pub const ASSET_NODE_START: &'static str = "PAIR";
 /// Marks the end of the asset node
 pub const ASSET_NODE_END: &'static str = "RIAP";
+
+/// SDB_File::header_str    @game+0x129911d (ptr in .data @0x174a170)
+pub const TAG_INDEX: &[u8; 4] = b"INDX";
+/// SDB_File::tail_str      @game+0x1299113 (ptr in .data @0x174a160)
+pub const TAG_INDEX_END: &[u8; 4] = b"XDNI";
+/// SDB_File::pair_str      @game+0x132b9f8 (ptr in .data @0x174a178)
+pub const TAG_PAIR: &[u8; 4] = b"PAIR";
+/// SDB_File::tail_str (pair) @game+0x1299118 (ptr in .data @0x174a168)
+pub const TAG_PAIR_END: &[u8; 4] = b"RIAP";
 
 /// A string used to identify a Material asset
 pub const ASSET_TYPE_MATERIAL: &'static str = "MATERIAL";
@@ -52,7 +66,7 @@ pub const ASSET_TYPE_WORLDMAP: &'static str = "WORLDMAP";
 /// ???
 pub const ASSET_TYPE_PCAUTH: &'static str = "pcauth";
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub enum AssetType {
     Material,
     Animation,
